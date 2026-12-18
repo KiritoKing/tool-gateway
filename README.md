@@ -1,4 +1,4 @@
-# Tool Gateway 0.2.0
+# Tool Gateway
 
 每个平台配置一个插件。在执行主机上安装工具、维护登录，给每个 Agent 分配独立的服务账号。Agent 只连一个 Streamable HTTP 地址 `/mcp`。管理操作全部留在 CLI。单个 Go 程序可直接运行，无需 Docker、数据库或常驻管理网页。
 
@@ -148,3 +148,11 @@ go test -race -cover ./...
 python3 checks/smoke.py ./gateway
 uv run --no-project --with asyncssh==2.24.2 python checks/tunnel.py ./gateway
 ```
+
+## 自动发布
+
+[下载最新版本](https://github.com/KiritoKing/tool-gateway/releases/latest) · [查看流水线](https://github.com/KiritoKing/tool-gateway/actions/workflows/ci.yml)
+
+在 PR 中递增根目录的 `VERSION`，使用不带 v 的稳定版本号，例如 `0.2.1`。CLI 从这个文件嵌入版本。PR 和 main 推送都会校验版本、依赖，运行 vet 和竞态测试，打包 Linux amd64、macOS arm64，并在 Linux 上解包验证。版本不变时只运行检查。合并递增版本的 PR 后，流水线自动在通过检查的 main 提交上创建标签和 GitHub Release，复用检查阶段的两个压缩包和 SHA256SUMS。无须手工打标签或上传文件。发布不会修改已安装的实例。
+
+在干净的 checkout 中运行 `bash scripts/test-version.sh` 和 `bash scripts/package.sh dist` 可本地演练。目标目录必须尚不存在。在下载目录运行 `shasum -a 256 -c SHA256SUMS` 校验压缩包，解包后在包内再次执行同一命令校验二进制。遇到发布失败先核对该版本的标签和草稿，禁止将已有标签移到其他提交。

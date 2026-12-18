@@ -1,6 +1,7 @@
 package main
 
 import (
+	_ "embed"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -11,7 +12,10 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const gatewayVersion = "0.2.0"
+//go:embed VERSION
+var embeddedVersion string
+
+var gatewayVersion = strings.TrimSpace(embeddedVersion)
 
 func run(argv []string) error {
 	root := newGatewayCommand()
