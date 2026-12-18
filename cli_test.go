@@ -104,7 +104,7 @@ func TestCLIHelpVersionAndUnknownSubcommand(t *testing.T) {
 	}
 	for _, args := range [][]string{{"version"}, {"--version"}} {
 		out, stderr, err := executeGatewayCLI(t, args...)
-		if err != nil || out != "0.2.0\n" || stderr != "" {
+		if err != nil || out != gatewayVersion+"\n" || stderr != "" {
 			t.Fatalf("unexpected version response: %q, %q, %v", out, stderr, err)
 		}
 	}
