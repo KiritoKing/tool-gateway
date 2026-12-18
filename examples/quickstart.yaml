@@ -1,0 +1,6 @@
+listen: 127.0.0.1:8787
+accounts:
+  - name: reader
+    token_env: GATEWAY_READER
+    allow: [aihot_weeklies]
+plugins: [plugins/aihot.yaml]

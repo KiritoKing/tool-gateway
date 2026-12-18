@@ -1,0 +1,7 @@
+name: xhs
+login: Sign in on the browser host, then recheck the desktop service and SSH forward.
+health: {tool: status, match: '已登录'}
+mcp:
+  url: http://127.0.0.1:18788/mcp
+  auth_env: DESKTOP_RELAY
+  tools: {xhs_status: status}

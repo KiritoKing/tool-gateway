@@ -1,0 +1,24 @@
+name: obsidian
+login: Open the desktop app and select the intended vault. Pin vault=NAME before granting note access.
+health: {tool: count, match: '^[0-9]+$'}
+tools:
+  - name: count
+    description: Count files in the active Obsidian vault.
+    input: {type: object, properties: {}, additionalProperties: false}
+    argv: [obsidian, files, total]
+    error_pattern: "^(Error:|Unknown command|No active vault)"
+  - name: read
+    description: Read the dedicated Gateway Inbox note.
+    input: {type: object, properties: {}, additionalProperties: false}
+    argv: [obsidian, read, path=Gateway Inbox.md]
+    error_pattern: "^(Error:|Unknown command|No active vault)"
+  - name: append
+    description: Append a line to the existing Gateway Inbox note.
+    input:
+      type: object
+      properties:
+        text: {type: string, minLength: 1, maxLength: 1000, pattern: '^[^\\\r\n]+$'}
+      required: [text]
+      additionalProperties: false
+    argv: [obsidian, append, path=Gateway Inbox.md, 'content={text}']
+    error_pattern: "^(Error:|Unknown command|No active vault)"

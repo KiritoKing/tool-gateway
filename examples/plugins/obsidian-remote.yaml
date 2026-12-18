@@ -1,0 +1,6 @@
+name: obsidian
+health: {tool: count, match: '^[0-9]+$'}
+mcp:
+  url: http://127.0.0.1:18788/mcp
+  auth_env: DESKTOP_RELAY
+  tools: {obsidian_count: count}

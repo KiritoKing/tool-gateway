@@ -1,0 +1,20 @@
+[Unit]
+Description=Tool Gateway
+After=network-online.target
+
+[Service]
+Type=simple
+User=tool-gateway
+WorkingDirectory=/opt/tool-gateway
+EnvironmentFile=/etc/tool-gateway/service.env
+ExecStart=/opt/tool-gateway/gateway serve -config /etc/tool-gateway/lxc.yaml
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=50
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

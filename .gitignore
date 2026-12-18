@@ -1,0 +1,7 @@
+/gateway
+/tool-gateway
+/build/
+*.env
+.env.*
+__pycache__/
+.DS_Store

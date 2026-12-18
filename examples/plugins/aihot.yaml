@@ -1,0 +1,26 @@
+name: aihot
+tools:
+  - name: weeklies
+    description: List recent AI HOT weekly reports.
+    input:
+      additionalProperties: false
+      properties:
+        lang:
+          default: zh
+          description: Preferred language where available.
+          enum:
+            - zh
+            - en
+          type: string
+        limit:
+          default: 12
+          maximum: 60
+          minimum: 1
+          type: integer
+      required: []
+      type: object
+    get: https://aihot.news/api/v1/weeklies
+health:
+  tool: weeklies
+  args: {limit: 1}
+  match: '"items"\s*:\s*\['

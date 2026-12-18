@@ -1,0 +1,8 @@
+name: sentry
+login: Provide SENTRY_ACCESS_TOKEN via the gateway service environment and restart the service.
+mcp:
+  url: https://mcp.sentry.dev/mcp
+  auth_env: SENTRY_ACCESS_TOKEN
+  auth_scheme: Sentry-Bearer
+  tools:
+    find_organizations: organizations

@@ -1,0 +1,13 @@
+listen: 127.0.0.1:8787
+accounts:
+  - name: reader
+    token_env: GATEWAY_READER
+    allow: [aihot_weeklies, obsidian_count, xhs_status]
+  - name: operations
+    token_env: GATEWAY_OPS
+    allow: [sentry_organizations]
+plugins:
+  - plugins/aihot.yaml
+  - plugins/obsidian-remote.yaml
+  - plugins/xhs-remote.yaml
+  - plugins/sentry.yaml

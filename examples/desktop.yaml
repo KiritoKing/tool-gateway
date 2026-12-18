@@ -1,0 +1,8 @@
+listen: 127.0.0.1:8788
+accounts:
+  - name: relay
+    token_env: DESKTOP_RELAY
+    allow: [obsidian_count, xhs_status]
+plugins:
+  - plugins/obsidian.yaml
+  - plugins/xhs.yaml
